@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WBPrior: Wasserstein-Barycenter Parts for Robust Visual Retrieval</title>
+<meta name="description" content="A part representation for image retrieval that keeps a learned scale next to the mean. ICLR 2027. Interactive demo, video and code.">
+<meta property="og:title" content="WBPrior: Wasserstein-Barycenter Parts for Robust Visual Retrieval"><meta property="og:type" content="website"><meta property="og:url" content="https://technoob05.github.io/WBPrior-page/"><meta property="og:description" content="Describe an image part by its mean and a learned scale. Interactive demo, video and code. ICLR 2027."><meta property="og:image" content="https://technoob05.github.io/WBPrior-page/assets/video_poster.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://technoob05.github.io/WBPrior-page/">
+<meta name="citation_title" content="Wasserstein-Barycenter Parts for Robust Visual Retrieval"><meta name="citation_author" content="Dao, Sy Duy Minh"><meta name="citation_author" content="Tran, Chi Nguyen"><meta name="citation_author" content="Huynh, Trung-Kiet"><meta name="citation_author" content="Pham, Phu-Hoa"><meta name="citation_author" content="Nguyen Lam, Phu Quy"><meta name="citation_author" content="Tran-Thanh, Long"><meta name="citation_publication_date" content="2027"><meta name="citation_arxiv_id" content="2612.37547"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.37547"><meta name="citation_conference_title" content="International Conference on Learning Representations">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Permanent+Marker&family=Zilla+Slab:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#2b2420;--mut:#5a4d43;--line:#cdbd9c;--wb:#b04a08;--slot:#7a6f66;--soft:#fffaf0;--red:#b8141f;--paper:#fbf4df;--mk:"Permanent Marker","Marker Felt",cursive;--tw:"Courier Prime","American Typewriter",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:#bb8450 url(assets/cork.svg);color:var(--ink);font:18.5px/1.6 "Zilla Slab",Rockwell,Georgia,serif}
+.w{max-width:1140px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 0;border-top:14px solid #2f1a0d}
+.file{background:var(--paper);padding:44px 48px 40px;position:relative;box-shadow:0 14px 30px #0006}
+.kick{font:700 18px var(--tw);letter-spacing:.3em;color:var(--red);margin:0 0 12px}
+h1{font-size:clamp(32px,4.6vw,54px);line-height:1.08;margin:0 0 20px;text-wrap:balance;font-weight:700}
+.au{margin:0;font-weight:600}.af{margin:4px 0 0;color:var(--mut);font-size:16.5px}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+nav a,button{font:700 16.5px/1.2 var(--tw);color:var(--ink);background:#fffdf6;border:2px solid var(--ink);border-radius:3px;padding:12px 16px;cursor:pointer;text-decoration:none;box-shadow:2px 3px 0 #2b242055}
+nav a.p{background:var(--red);border-color:var(--red);color:#fff}nav a:hover,button:hover{background:#ffe9b8;color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+main>section{background:var(--paper);margin-top:58px;padding:44px 48px 46px;position:relative;box-shadow:0 14px 30px #0006}
+.file::before,main>section::before,.pol::before{content:"";position:absolute;left:50%;top:-11px;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d9d 0 14%,#d3202a 34%,#8d0f16);box-shadow:4px 9px 6px #0006;z-index:2}
+main>section::after{content:"";position:absolute;left:50%;top:-58px;height:58px;border-left:4px solid var(--red);margin-left:-2px;z-index:1}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.15;margin:0 0 12px;text-wrap:balance;font-weight:700}
+p{max-width:44em;margin:0 0 16px}.lead{font-size:23px;line-height:1.5}
+a{color:var(--wb)}:focus-visible{outline:3px solid #1f5a86;outline-offset:3px}
+img,svg,video{display:block;max-width:100%}
+.pol{position:relative;background:#fffdf6;padding:12px 12px 0;box-shadow:0 8px 18px #0006;margin:0}.pol img{width:100%;height:auto}.pol figcaption,.pol .cap{display:block;font:700 17px/1.3 var(--tw);text-align:center;padding:12px 0 14px;color:var(--ink)}
+.clip{float:right;width:220px;margin:-14px -90px 0 26px}.clip .pol{width:190px}.clip .pol:nth-child(1){transform:rotate(4deg)}.clip .pol:nth-child(2){transform:rotate(-5deg);margin:8px 0 0 34px}.clip .pol:nth-child(3){display:none}@media(max-width:1240px){.clip{margin-right:-10px}}@media(max-width:860px){.clip{float:none;width:auto;margin:0 0 24px;display:flex;gap:12px}.clip .pol,.clip .pol:nth-child(n){display:block;width:33%;margin:0}.clip .pol{padding:7px 7px 0}.clip figcaption{font-size:14px;padding:7px 0}}
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;margin-top:26px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.tiles .pol{border:0;border-radius:0;cursor:pointer;transition:transform .2s}.tiles .pol:nth-child(odd){transform:rotate(-2deg)}.tiles .pol:nth-child(even){transform:rotate(1.6deg)}.tiles .pol:hover{transform:scale(1.04)}
+.tiles .pol[aria-pressed=true]{outline:6px solid var(--red)}.tiles .pol.ok[aria-pressed=true]{outline-color:#1f7a4a}
+#v0{font:400 30px/1.25 var(--mk);color:var(--red);min-height:2.6em;margin:22px 0 0}#v0.ok{color:#1f7a4a}
+.demo{border:2px solid var(--line);margin-top:20px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);background:#fffdf6}
+.demo>div{padding:22px;min-width:0}.demo>.stage{background:var(--soft) linear-gradient(#1f5a8618 1px,#0000 1px) 0 0/100% 32px;padding:0}.stage svg{width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.seg{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.h{cursor:grab}.h:active{cursor:grabbing}.bar{margin:0 0 12px;font-size:17px}.bar div{height:13px;background:var(--slot);margin-top:3px;max-width:100%}.bar.b div{background:#d9600f}.bar span{float:right;font-variant-numeric:tabular-nums;font-weight:700}
+label{display:block;font-size:17px;margin-bottom:14px}input[type=range]{width:100%;accent-color:#d9600f;height:28px;display:block}
+.small{font-size:16px;line-height:1.5;color:var(--mut)}
+.eq{font:italic 26px/1.6 "STIX Two Text",Georgia,serif;overflow-x:auto;white-space:nowrap;padding:6px 0 14px}.eq b{color:var(--wb)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}.two>*{min-width:0}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:18px;font-variant-numeric:tabular-nums}th{font-size:16px;color:var(--mut);font-weight:600}th,td{padding:10px 0 10px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}.us{color:var(--wb);font-weight:700}
+video{width:100%;background:#2f1a0d;margin-top:18px;border:10px solid #fffdf6;box-shadow:0 8px 18px #0005}
+.ov{background:#fff;padding:14px;margin-top:26px;border:1px solid var(--line)}
+pre{background:#fffdf6;border:1px solid var(--line);padding:18px;overflow-x:auto;font:15px/1.5 var(--tw)}footer.w{margin-top:58px;padding:30px 24px 44px;background:#2f1a0d;color:#f3e3c4;max-width:none;text-align:center}
+.rev{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}sup,sub{line-height:0}
+@media(max-width:780px){.demo,.two,.case{grid-template-columns:minmax(0,1fr)}.two{gap:20px}th,td{white-space:normal}pre{font-size:12.5px}.file,main>section{padding:34px 20px}.w{padding:0 14px}.tiles{gap:10px}.tiles .pol{padding:7px 7px 0}.tiles .cap{font-size:14px;padding:7px 0}}
+</style></head><body>
+<header><div class="w"><div class="file"><div class="clip" aria-hidden="true"><figure class="pol"><img src="assets/img/in_sketch.jpg" width="420" height="420" alt=""><figcaption>sketch</figcaption></figure><figure class="pol"><img src="assets/img/in_drone.jpg" width="420" height="420" alt=""><figcaption>drone view</figcaption></figure><figure class="pol"><img src="assets/img/in_person.jpg" width="420" height="420" alt=""><figcaption>ground view</figcaption></figure></div><p class="kick">CASE FILE</p><h1>Wasserstein-Barycenter Parts for Robust Visual Retrieval</h1>
+<p class="au">Dao Sy Duy Minh<sup>1</sup>, Tran Chi Nguyen<sup>1</sup>, Trung-Kiet Huynh<sup>1</sup>, Phu-Hoa Pham<sup>1</sup>, Phu Quy Nguyen Lam<sup>1</sup>, Long Tran-Thanh<sup>2</sup></p>
+<p class="af"><sup>1</sup>University of Science, Vietnam National University, Ho Chi Minh City. <sup>2</sup>University of Warwick.<br>ICLR 2027</p>
+<nav><a class="p" href="#case">Solve the case</a><a href="https://github.com/technoob05/WBPrior">Code</a><a href="#video">Video</a><a href="assets/poster.pdf">Poster</a><a href="https://arxiv.org/abs/2612.37547">arXiv</a></nav></div></div></header>
+<main class="w">
+<section><p class="lead">Image retrieval has to find the same place, person or object after the sensor, viewpoint or medium has changed. Methods that split an image into parts usually keep one average vector per part. WBPrior also keeps a learned scale, and that makes the parts useful when images are damaged.</p>
+<div class="ov"><img style="width:100%" src="assets/overview.svg" alt="Pipeline: a query from any domain (sketch, photo, drone view or person) is split into patches, patches are grouped into parts, each part becomes the barycenter of its patch Gaussians, and the parts join the global vector to form one 768-number descriptor."></div></section>
+<section id="case"><h2>Can you find where this was taken?</h2><p>This drone photo is damaged. One of the three satellite tiles shows the same place. Look at the layout, because the texture will not help you much.</p>
+<div class="case"><div><figure class="pol"><img id="g0" src="assets/img/c_gaussian_noise.jpg" width="480" height="480" alt="Damaged drone photo"><figcaption>where is this?</figcaption></figure><div class="seg" id="gs" role="group" aria-label="Kind of damage" style="margin:18px 0 0"></div></div>
+<div><p style="margin:0;font-weight:700">Pick a satellite tile</p><div class="tiles" id="gt"></div><p id="v0" aria-live="polite"></p><p class="small">This is a puzzle for you, not the output of the model. Retrieval systems face the same question, with a much larger gallery.</p></div></div></section>
+<section id="video"><h2>The whole case in two and a half minutes</h2><video controls preload="metadata" poster="assets/video_poster.jpg"><source src="assets/wbprior.mp4" type="video/mp4"></video></section>
+<section id="demo"><h2>Build a part from four patches</h2>
+<p>Each colour is one image patch, drawn as a Gaussian over two feature dimensions. Drag a centre to move it and a square to change its scale. The part is the dashed shape. No other diagonal Gaussian is closer to the four patches on average than the barycenter.</p>
+<div class="demo"><div class="stage"><svg id="s1" viewBox="0 0 640 440" aria-label="Four draggable patch Gaussians and their part summary"></svg></div>
+<div><div class="seg" id="rules" role="group" aria-label="Summary rule"></div><p style="margin-bottom:8px;font-weight:600">Mean squared 2-Wasserstein distance to the patches</p><div id="cost"></div><p class="small" id="say" aria-live="polite"></p><button id="reset">Reset patches</button></div></div>
+<div class="two" style="margin-top:28px"><div><div class="eq">μ<sub>k</sub> = Σ<sub>i</sub> w<sub>ik</sub> μ<sub>i</sub> &emsp;<b>s<sub>k</sub> = Σ<sub>i</sub> w<sub>ik</sub> s<sub>i</sub></b></div></div><p>Average the means and average the standard deviations. For diagonal Gaussians this is the exact barycenter, so nothing has to be iterated. In the model every patch has its own weight; here the four weights are equal.</p></div></section>
+<section><h2>Two parts with the same mean</h2><p>A slot mean cannot separate these two parts when their centres meet. The 2-Wasserstein distance adds a second term for the scales.</p>
+<div class="demo"><div class="stage"><svg id="s2" viewBox="0 0 640 330" aria-label="Two parts as Gaussians"></svg></div><div>
+<label>Gap between the means<input type="range" id="gap" min="0" max="200" value="0"></label><label>Scale of the orange part<input type="range" id="spr" min="30" max="130" value="110"></label><div id="d2"></div></div></div></section>
+<section id="results"><h2>What happens when the image is damaged</h2><p>Models are trained on clean images and tested on nine strong corruptions. Pick one to see the damage, and how seven published retrievers do on that group with and without the WBPrior branch.</p>
+<div class="demo rev"><div><img id="cim" src="assets/img/c_normal.jpg" width="480" height="480" alt="Drone photo, clean" style="width:100%;height:auto;margin-bottom:16px"><div class="seg" id="cors" role="group" aria-label="Corruption" style="margin:0"></div></div><div><p style="font-weight:600;margin-bottom:10px" id="ct"></p><div id="hc"></div><p class="small" style="margin-top:12px">Recall@1 (%), SUES-200, drone to satellite. The gain is in percentage points. Each pair is trained under one recipe, so compare within a row.</p></div></div></section>
+<section><div class="two"><div><h2>Only the summary changes</h2><p>Same parts, same losses, same schedule, five seeds. Swapping the slot mean for the barycenter adds 2.73 points on clean images and 8.19 under corruption.</p></div><div id="mc"></div></div></section>
+<section><h2>Sketches and people too</h2><p>The same head, with weights and losses trained for each task, is best in all six sketch columns and in six of eight person re-identification columns of the paper. A selection:</p><div class="sc"><table><tr><th>Recall@1 (%)</th><th>Best earlier method</th><th>WBPrior-B</th></tr><tr><td>FSCOCO, sketch to photo</td><td>61.9</td><td class="us">63.05</td></tr><tr><td>FSCOCO, unseen users</td><td>60.0</td><td class="us">60.77</td></tr><tr><td>SketchyCOCO, sketch to photo</td><td>70.0</td><td class="us">70.48</td></tr><tr><td>CARGO, all cameras</td><td>70.51</td><td class="us">78.53</td></tr><tr><td>CARGO, aerial to ground</td><td>71.28</td><td class="us">74.38</td></tr></table></div></section>
+<section><h2>Where it stops</h2><p>WBPrior needs training for each task. On corrupted SUES-200, Sample4Geo in its own best setup stays slightly ahead (61.70 against 60.13), because it handles sensor noise better. On DenseUAV WBPrior leads, 72.12 against 61.80. One Gaussian also describes a part with one mode, so parts made of several separate groups may need a small mixture.</p></section>
+<section id="cite"><h2>Cite</h2><pre>@inproceedings{dao2027wbprior,
+  title     = {Wasserstein-Barycenter Parts for Robust Visual Retrieval},
+  author    = {Dao, Sy Duy Minh and Tran, Chi Nguyen and Huynh, Trung-Kiet and
+               Pham, Phu-Hoa and Nguyen Lam, Phu Quy and Tran-Thanh, Long},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  note      = {arXiv:2612.37547}
+}</pre></section></main><footer class="w small">The demos run the paper's formulas in your browser. They do not run the trained network.</footer>
+<script src="assets/wb.js"></script><script>
+const $=i=>document.getElementById(i),C=WB.C,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const init=()=>[{m:[120,150],s:[62,26],w:1},{m:[350,80],s:[44,40],w:1},{m:[190,360],s:[84,28],w:1},{m:[510,300],s:[104,92],w:1}];
+let P=init(),rule="bary";const names={slot:"Slot mean",var:"Average variances",bary:"Barycenter"};
+$("rules").innerHTML=Object.entries(names).map(([k,n])=>`<button data-r="${k}">${n}</button>`).join("");
+const say={slot:"The slot mean is a single point. The scale of the patches is lost.",var:"Averaging variances keeps a scale, but it is never narrower than the barycenter.",bary:"The barycenter keeps the mean and the average scale."};
+function draw(){
+  const q=WB.proto(P,rule);
+  $("s1").innerHTML=P.map((p,i)=>WB.ell(p,C.p[i],{r:0,sw:2.5})).join("")+(rule==="slot"?`<circle cx="${q.m[0]}" cy="${q.m[1]}" r="11" fill="${C.slot}"/>`:WB.ell(q,rule==="var"?C.slot:C.wb,{dash:"10 7",sw:4.5,r:8,f:.12}))+
+   P.map((p,i)=>`<circle class="h" tabindex="0" role="button" aria-label="Patch ${i+1} centre, arrow keys move it" data-i="${i}" data-k="m" cx="${p.m[0]}" cy="${p.m[1]}" r="11" fill="${C.p[i]}" stroke="#fff" stroke-width="2.5"/><rect class="h" tabindex="0" role="button" aria-label="Patch ${i+1} scale, arrow keys change it" data-i="${i}" data-k="s" x="${p.m[0]+p.s[0]*.707-9}" y="${p.m[1]+p.s[1]*.707-9}" width="18" height="18" fill="#fff" stroke="${C.p[i]}" stroke-width="3.5"/>`).join("");
+  const v=Object.keys(names).map(k=>[k,WB.cost(P,WB.proto(P,k))/1000]),mx=Math.max(...v.map(x=>x[1]),.001);
+  $("cost").innerHTML=v.map(([k,c])=>`<div class="bar ${k==="bary"?"b":""}">${names[k]}<span>${c.toFixed(2)}</span><div style="width:${100*c/mx}%"></div></div>`).join("");
+  $("say").textContent=say[rule];document.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===rule));
+}
+function put(i,k,x,y){const p=P[i];if(k==="m")p.m=[clamp(x,20,620),clamp(y,20,420)];else p.s=[clamp((x-p.m[0])/.707,16,170),clamp((y-p.m[1])/.707,16,170)];draw()}
+let drag=null;const at=e=>{const m=$("s1").getScreenCTM().inverse();return new DOMPoint(e.clientX,e.clientY).matrixTransform(m)};
+$("s1").addEventListener("pointerdown",e=>{const t=e.target.closest(".h");if(!t)return;drag=[+t.dataset.i,t.dataset.k];$("s1").setPointerCapture(e.pointerId);e.preventDefault()});
+$("s1").addEventListener("pointermove",e=>{if(drag){const q=at(e);put(...drag,q.x,q.y)}});["pointerup","pointercancel"].forEach(n=>$("s1").addEventListener(n,()=>drag=null));
+$("s1").addEventListener("keydown",e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key],t=e.target.closest(".h");if(!d||!t)return;e.preventDefault();const i=+t.dataset.i,k=t.dataset.k,p=P[i];k==="m"?put(i,k,p.m[0]+d[0],p.m[1]+d[1]):put(i,k,p.m[0]+p.s[0]*.707+d[0],p.m[1]+p.s[1]*.707+d[1]);$("s1").querySelector(`[data-i="${i}"][data-k="${k}"]`).focus()});
+$("rules").onclick=e=>{if(e.target.dataset.r){rule=e.target.dataset.r;draw()}};$("reset").onclick=()=>{P=init();draw()};draw();
+function two(){const g=+$("gap").value,s=+$("spr").value,A={m:[320-g/2,165],s:[50,50]},B={m:[320+g/2,165],s:[s,s]};
+  $("s2").innerHTML=WB.ell(B,C.wb,{sw:4})+WB.ell(A,C.host,{sw:4,f:.25});const a=g*g/1000,b=WB.w2(A,B)/1000,mx=Math.max(b,8);
+  $("d2").innerHTML=`<div class="bar">Slot mean sees<span>${a.toFixed(2)}</span><div style="width:${100*a/mx}%"></div></div><div class="bar b">2-Wasserstein sees<span>${b.toFixed(2)}</span><div style="width:${100*b/mx}%"></div></div>`}
+$("gap").oninput=$("spr").oninput=two;two();
+const CO=[["normal","All nine",0],["gaussian_noise","Gaussian noise",1],["shot_noise","Shot noise",1],["speckle_noise","Speckle noise",1],["iso_noise","ISO noise",1],["defocus_blur","Defocus blur",2],["motion_blur","Motion blur",2],["pixelate","Pixelation",2],["perspective","Perspective",3],["rotation","Rotation",3]];
+const GT=["Mean of all nine corruptions","Mean of the four sensor noises","Mean of defocus blur, motion blur and pixelation","Mean of perspective and rotation"];
+$("cors").innerHTML=CO.map(([f,n])=>`<button data-c="${f}">${n}</button>`).join("");
+function cor(f){const c=CO.find(x=>x[0]===f);$("cim").src=`assets/img/c_${f}.jpg`;$("cim").alt=f==="normal"?"Drone photo, clean":`Drone photo with ${c[1].toLowerCase()}`;$("ct").textContent=GT[c[2]];$("hc").innerHTML=WB.hostChart(c[2],{w:640,rh:50,fs:22,L:152,R:96});document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===f))}
+$("cors").onclick=e=>{if(e.target.dataset.c)cor(e.target.dataset.c)};cor("normal");
+$("mc").innerHTML=WB.matchedChart({w:560,fs:20,bh:34});
+const SA=[["sat2","tile A"],["sat1","tile B"],["sat3","tile C"]],GD=[["gaussian_noise","Noise"],["motion_blur","Blur"],["perspective","Tilt"],["normal","No damage"]];
+$("gt").innerHTML=SA.map(([f,n])=>`<button class="pol ${f==="sat1"?"ok":""}" data-s="${f}" aria-pressed="false"><img src="assets/img/${f}.jpg" width="300" height="300" alt="Satellite ${n}"><span class="cap">${n}</span></button>`).join("");
+$("gs").innerHTML=GD.map(([f,n],i)=>`<button data-d="${f}" aria-pressed="${!i}">${n}</button>`).join("");
+$("gs").onclick=e=>{const f=e.target.dataset.d;if(!f)return;$("g0").src=`assets/img/c_${f}.jpg`;document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===f))};
+$("gt").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));const ok=b.dataset.s==="sat1";$("v0").className=ok?"ok":"";$("v0").textContent=ok?"Case closed! The river, the road and the green court all line up.":"Wrong lead. Look for the river and the green court."};
+</script></body></html>
